@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Typing Speed Motivator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #5e1fac 0%, #0bdfee 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.2); }
+            to { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.4); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin: 5px;
+            min-width: 120px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+            color: #FFD700;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .text-sample {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 1.1em;
+            line-height: 1.6;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #typingBox {
+            width: 100%;
+            height: 150px;
+            font-size: 1.1em;
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            resize: none;
+            outline: none;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        #typingBox:focus {
+            transform: scale(1.02);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .motivation-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .motivation-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B6B);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .speed-indicator {
+            font-size: 1.2em;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .fire-effect {
+            animation: fireGlow 0.5s ease-in-out;
+        }
+
+        @keyframes fireGlow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); color: #FF4500; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> TYPING SPEED MOTIVATOR </h1>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-value" id="wpm">0</span>
+                <span class="stat-label">WPM</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value" id="accuracy">100%</span>
+                <span class="stat-label">Accuracy</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value" id="time">0</span>
+                <span class="stat-label">Seconds</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value" id="chars">0</span>
+                <span class="stat-label">Characters</span>
+            </div>
+        </div>
+
+        <div class="motivation-bar">
+            <div class="motivation-fill" id="motivationFill"></div>
+        </div>
+
+        <div class="speed-indicator" id="speedIndicator">Ready to start! 🚀</div>
+
+        <div class="text-sample" id="textSample">
+            The quick brown fox jumps over the lazy dog. This pangram contains every letter of the alphabet and is perfect for testing typing speed and accuracy.
+        </div>
+
+        <textarea id="typingBox" placeholder="Start typing the text above..."></textarea>
+
+        <div class="controls">
+            <button id="startBtn">🎵 Start Music</button>
+            <button id="resetBtn">🔄 Reset Test</button>
+            <button id="newTextBtn">📝 New Text</button>
+        </div>
+    </div>
+
+    <script>
+        // Audio context and variables
+        let audioContext;
+        let oscillators = [];
+        let gainNode;
+        let isPlaying = false;
+        
+        // Typing test variables
+        let startTime = null;
+        let totalChars = 0;
+        let correctChars = 0;
+        let currentWPM = 0;
+        let testActive = false;
+        
+        // Sample texts for practice
+        const sampleTexts = [
+            "The quick brown fox jumps over the lazy dog. This pangram contains every letter of the alphabet and is perfect for testing typing speed and accuracy.",
+            "In a hole in the ground there lived a hobbit. Not a nasty, dirty, wet hole, filled with the ends of worms and an oozy smell, nor yet a dry, bare, sandy hole.",
+            "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief.",
+            "To be or not to be, that is the question. Whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.",
+            "Space: the final frontier. These are the voyages of the starship Enterprise. Its continuing mission: to explore strange new worlds, to seek out new life."
+        ];
+
+        // Initialize audio context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                gainNode = audioContext.createGain();
+                gainNode.connect(audioContext.destination);
+                gainNode.gain.value = 0.3;
+            }
+        }
+
+        // Create motivational music based on typing speed
+        function createMotivationalMusic(speed) {
+            if (!audioContext || !gainNode) return;
+
+            // Clear existing oscillators
+            oscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                } catch(e) {}
+            });
+            oscillators = [];
+
+            // Create base frequencies that increase with speed
+            const baseFreq = 200 + (speed * 10);
+            const frequencies = [
+                baseFreq,
+                baseFreq * 1.25, // Perfect fifth
+                baseFreq * 1.5,  // Octave
+                baseFreq * 2     // Higher octave
+            ];
+
+            frequencies.forEach((freq, index) => {
+                const osc = audioContext.createOscillator();
+                const oscGain = audioContext.createGain();
+                
+                // Different waveforms for richness
+                osc.type = index === 0 ? 'sine' : index === 1 ? 'triangle' : 'sawtooth';
+                osc.frequency.value = freq;
+                
+                // Volume decreases for higher frequencies
+                oscGain.gain.value = (0.1 / (index + 1)) * Math.min(speed / 50, 1);
+                
+                osc.connect(oscGain);
+                oscGain.connect(gainNode);
+                
+                try {
+                    osc.start();
+                    oscillators.push(osc);
+                } catch(e) {
+                    console.log("Audio start error:", e);
+                }
+            });
+        }
+
+        // Stop all audio
+        function stopMusic() {
+            oscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                } catch(e) {}
+            });
+            oscillators = [];
+            isPlaying = false;
+        }
+
+        // Calculate typing statistics
+        function calculateStats() {
+            if (!startTime) return;
+
+            const elapsed = (Date.now() - startTime) / 1000;
+            const words = totalChars / 5; // Standard: 5 characters = 1 word
+            currentWPM = Math.round((words / elapsed) * 60);
+            const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+
+            // Update display
+            document.getElementById('wpm').textContent = currentWPM;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            document.getElementById('time').textContent = Math.round(elapsed);
+            document.getElementById('chars').textContent = totalChars;
+
+            // Update motivation bar
+            const motivationLevel = Math.min((currentWPM / 100) * 100, 100);
+            document.getElementById('motivationFill').style.width = motivationLevel + '%';
+
+            // Update speed indicator
+            const indicator = document.getElementById('speedIndicator');
+            if (currentWPM < 20) {
+                indicator.textContent = "🐌 Getting started...";
+                indicator.className = 'speed-indicator';
+            } else if (currentWPM < 40) {
+                indicator.textContent = "⚡ Good pace!";
+                indicator.className = 'speed-indicator';
+            } else if (currentWPM < 60) {
+                indicator.textContent = "🔥 On fire!";
+                indicator.className = 'speed-indicator fire-effect';
+            } else if (currentWPM < 80) {
+                indicator.textContent = "🚀 Rocket speed!";
+                indicator.className = 'speed-indicator fire-effect';
+            } else {
+                indicator.textContent = "⚡🔥 LIGHTNING FAST! 🔥⚡";
+                indicator.className = 'speed-indicator fire-effect';
+            }
+
+            return { wpm: currentWPM, accuracy, elapsed };
+        }
+
+        // Event listeners
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('startBtn');
+            
+            if (!isPlaying) {
+                await audioContext.resume();
+                initAudio();
+                isPlaying = true;
+                btn.textContent = '🔇 Stop Music';
+                btn.style.background = 'linear-gradient(45deg, #666, #888)';
+                createMotivationalMusic(0);
+            } else {
+                stopMusic();
+                btn.textContent = '🎵 Start Music';
+                btn.style.background = 'linear-gradient(45deg, #FF6B6B, #FF8E8E)';
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            const typingBox = document.getElementById('typingBox');
+            typingBox.value = '';
+            startTime = null;
+            totalChars = 0;
+            correctChars = 0;
+            currentWPM = 0;
+            testActive = false;
+            
+            // Reset display
+            document.getElementById('wpm').textContent = '0';
+            document.getElementById('accuracy').textContent = '100%';
+            document.getElementById('time').textContent = '0';
+            document.getElementById('chars').textContent = '0';
+            document.getElementById('motivationFill').style.width = '0%';
+            document.getElementById('speedIndicator').textContent = 'Ready to start! 🚀';
+            document.getElementById('speedIndicator').className = 'speed-indicator';
+        });
+
+        document.getElementById('newTextBtn').addEventListener('click', () => {
+            const randomText = sampleTexts[Math.floor(Math.random() * sampleTexts.length)];
+            document.getElementById('textSample').textContent = randomText;
+            document.getElementById('resetBtn').click(); // Reset the test
+        });
+
+        // Main typing event handler
+        document.getElementById('typingBox').addEventListener('input', (e) => {
+            if (!testActive) {
+                startTime = Date.now();
+                testActive = true;
+            }
+
+            const typed = e.target.value;
+            const target = document.getElementById('textSample').textContent;
+            
+            totalChars = typed.length;
+            correctChars = 0;
+
+            // Calculate correct characters
+            for (let i = 0; i < Math.min(typed.length, target.length); i++) {
+                if (typed[i] === target[i]) {
+                    correctChars++;
+                }
+            }
+
+            const stats = calculateStats();
+            
+            // Update music based on WPM
+            if (isPlaying && stats) {
+                createMotivationalMusic(stats.wpm);
+            }
+
+            // Check for completion
+            if (typed === target) {
+                document.getElementById('speedIndicator').textContent = 
+                    `🎉 COMPLETED! Final WPM: ${stats.wpm} | Accuracy: ${stats.accuracy}%`;
+                testActive = false;
+            }
+        });
+
+        // Initialize
+        initAudio();
+    </script>
+</body>
+</html>
